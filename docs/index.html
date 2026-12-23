@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>پیام — پیام‌رسان بدون سرور</title>
+<meta name="description" content="پیام: پیام‌رسان اندروید بدون سرور مرکزی با رمزنگاری سرتاسری Signal، مش بلوتوث و نوستر از راه تور.">
+<style>
+  :root {
+    --bg: #0b1220;
+    --bg-soft: #101a2e;
+    --card: #131f36;
+    --card-border: #22314f;
+    --text: #e6edf7;
+    --muted: #9fb0c9;
+    --accent: #42a5f5;
+    --accent-strong: #1e88e5;
+    --accent-dark: #1565c0;
+    --green: #22c55e;
+    --green-dark: #16a34a;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 520px at 85% -10%, rgba(66, 165, 245, 0.22), transparent 60%),
+      radial-gradient(900px 480px at 0% 0%, rgba(21, 101, 192, 0.18), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: Vazirmatn, "Segoe UI", Tahoma, "Noto Sans Arabic", "DejaVu Sans", system-ui, sans-serif;
+    line-height: 1.9;
+    min-height: 100vh;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  .wrap {
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 28px 16px 44px;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 12px 0 22px;
+  }
+  .icon {
+    width: 88px;
+    height: 88px;
+    border-radius: 24px;
+    box-shadow: 0 14px 40px rgba(30, 136, 229, 0.35);
+    display: block;
+  }
+  h1 {
+    margin: 6px 0 0;
+    font-size: 2.3rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  .tag {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .badge {
+    font-size: 0.82rem;
+    color: #cfe3fb;
+    background: rgba(66, 165, 245, 0.14);
+    border: 1px solid rgba(66, 165, 245, 0.35);
+    border-radius: 999px;
+    padding: 3px 12px;
+  }
+  .card {
+    background: linear-gradient(180deg, var(--card), var(--bg-soft));
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius);
+    padding: 18px 18px;
+    margin: 0 0 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  .card p { margin: 0; }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 1.12rem;
+    color: #ffffff;
+  }
+  .download {
+    text-align: center;
+    margin: 0 0 14px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 62px;
+    padding: 14px 20px;
+    font-size: 1.22rem;
+    font-weight: 700;
+    color: #06210f;
+    background: linear-gradient(180deg, #34d36b, var(--green-dark));
+    border-radius: 16px;
+    box-shadow: 0 14px 34px rgba(34, 197, 94, 0.32);
+    transition: transform 0.12s ease, filter 0.12s ease;
+  }
+  .btn:hover, .btn:focus-visible {
+    text-decoration: none;
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+  }
+  .btn:active { transform: translateY(0); }
+  .btn svg { flex: 0 0 auto; }
+  .meta {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .meta.small { font-size: 0.84rem; margin-top: 8px; }
+  .meta a { white-space: nowrap; }
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 8px 44px 8px 0;
+    border-bottom: 1px dashed rgba(159, 176, 201, 0.18);
+  }
+  .steps li:last-child { border-bottom: 0; }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    right: 0;
+    top: 10px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--accent), var(--accent-dark));
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .links ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .links li a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(66, 165, 245, 0.08);
+    border: 1px solid rgba(66, 165, 245, 0.22);
+  }
+  .links li a:hover, .links li a:focus-visible {
+    text-decoration: none;
+    background: rgba(66, 165, 245, 0.16);
+  }
+  footer {
+    margin-top: 18px;
+    padding: 0 4px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    text-align: center;
+  }
+  footer p { margin: 0 0 8px; }
+  @media (min-width: 560px) {
+    .wrap { padding: 44px 24px 56px; }
+    .card { padding: 22px 24px; }
+    .btn { font-size: 1.32rem; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <svg class="icon" viewBox="0 0 108 108" role="img" aria-label="نماد پیام">
+      <defs>
+        <linearGradient id="payamIconGradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#42a5f5"/>
+          <stop offset="1" stop-color="#1565c0"/>
+        </linearGradient>
+      </defs>
+      <rect width="108" height="108" rx="26" fill="url(#payamIconGradient)"/>
+      <path fill="#ffffff" d="M30,32h48a10,10 0 0 1 10,10v24a10,10 0 0 1 -10,10H54l-14,12v-12h-10a10,10 0 0 1 -10,-10V42a10,10 0 0 1 10,-10z"/>
+      <path fill="none" stroke="#1E88E5" stroke-width="4" stroke-linecap="round" d="M44,54a8,8 0 0 1 8,-8h4M64,58a8,8 0 0 1 -8,8h-4M47,59l14,-14"/>
+    </svg>
+    <h1>پیام</h1>
+    <p class="tag">پیام‌رسان بدون سرور · رمزنگاری سرتاسری</p>
+    <div class="badges">
+      <span class="badge">اندروید ۷.۰ (API 24) به بالا</span>
+      <span class="badge">نرم‌افزار آزاد · GPL-3.0</span>
+    </div>
+  </header>
+
+  <section class="card">
+    <p>
+      پیام یک پیام‌رسان اندروید بدون سرور مرکزی است: نه شمارهٔ تلفن می‌خواهد، نه ایمیل، نه حساب گوگل. پیام‌ها با
+      رمزنگاری سرتاسری Signal محافظت می‌شوند و از دو مسیر جابه‌جا می‌شوند: مش محلی با بلوتوث و وای‌فای (بدون
+      نیاز به اینترنت) و نوستر از راه رله‌های عمومی و تور. پایگاه دادهٔ دستگاه با SQLCipher رمز می‌شود و با سه
+      ضربه روی عنوان برنامه پاک‌سازی فوری انجام می‌شود.
+    </p>
+  </section>
+
+  <section class="download">
+    <a class="btn" href="https://github.com/amirrmz20204-cell/payam/releases/download/v1.0.0/payam-v1.0.0-universal.apk"
+       rel="noopener">
+      <svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-hidden="true">
+        <path fill="#06210f" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 18a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v1a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-1a1 1 0 0 1 1-1z"/>
+      </svg>
+      دانلود پیام برای اندروید
+    </a>
+    <p class="meta">نسخهٔ ۱.۰.۰ · فایل APK همهٔ پردازنده‌ها (universal) · منتشرشده در گیت‌هاب</p>
+    <p class="meta small">
+      نسخه‌های سبک‌تر برای هر پردازنده:
+      <a href="https://github.com/amirrmz20204-cell/payam/releases/download/v1.0.0/payam-v1.0.0-arm64-v8a.apk" rel="noopener">arm64-v8a</a> ·
+      <a href="https://github.com/amirrmz20204-cell/payam/releases/download/v1.0.0/payam-v1.0.0-armeabi-v7a.apk" rel="noopener">armeabi-v7a</a> ·
+      <a href="https://github.com/amirrmz20204-cell/payam/releases/download/v1.0.0/payam-v1.0.0-x86_64.apk" rel="noopener">x86_64</a> ·
+      <a href="https://github.com/amirrmz20204-cell/payam/releases/download/v1.0.0/payam-v1.0.0-x86.apk" rel="noopener">x86</a>
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>نصب در سه گام</h2>
+    <ol class="steps">
+      <li>دکمهٔ دانلود را بزنید و فایل APK را ذخیره کنید.</li>
+      <li>فایل را باز کنید؛ اگر اندروید اجازه خواست، «نصب برنامه‌های ناشناس» را برای مرورگر خود روشن کنید.</li>
+      <li>نصب را تأیید کنید و در نخستین اجرا اجازهٔ بلوتوث و اعلان را بدهید.</li>
+    </ol>
+    <p class="meta small">
+      برای مسیر اینترنتی، برنامهٔ اوربات (Orbot) را نصب و روشن نگه دارید؛ در غیر این صورت پیام‌ها فقط از مش
+      نزدیک (بلوتوث و وای‌فای محلی) رد و بدل می‌شوند. حداقل نسخهٔ اندروید ۷.۰ (API 24) است.
+    </p>
+  </section>
+
+  <section class="card links">
+    <h2>پیوندها</h2>
+    <ul>
+      <li><a href="https://github.com/amirrmz20204-cell/payam" rel="noopener">کد منبع روی گیت‌هاب</a></li>
+      <li><a href="https://github.com/amirrmz20204-cell/payam/blob/main/README.md" rel="noopener">راهنما (انگلیسی و فارسی)</a></li>
+      <li><a href="https://github.com/amirrmz20204-cell/payam/blob/main/THREAT_MODEL.md" rel="noopener">مدل تهدید (انگلیسی و فارسی)</a></li>
+      <li><a href="https://github.com/amirrmz20204-cell/payam/releases" rel="noopener">همهٔ نسخه‌ها و یادداشت انتشار</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>
+      پروانه: <a href="https://github.com/amirrmz20204-cell/payam/blob/main/LICENSE" rel="noopener">GNU GPLv3</a>.
+      کد منبع آزاد است و هر نسخهٔ تغییریافته باید با همین پروانه منتشر شود.
+    </p>
+    <p>
+      Based on the mlmvpn project (<a href="https://github.com/mlmvpn/mlmvpn_android" rel="noopener">github.com/mlmvpn/mlmvpn_android</a>)
+      for its protocol design ideas (BLE GATT layout, local beacon format, Nostr gift-wrap tag scheme). No code was copied.
+    </p>
+  </footer>
+
+</main>
+</body>
+</html>
