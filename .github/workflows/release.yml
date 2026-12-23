@@ -1,0 +1,71 @@
+name: Publish Payam 1.0.0
+
+on:
+  push:
+    paths:
+      - '.github/workflows/release.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check state
+        id: check
+        run: |
+          if [ -f build.gradle.kts ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; else echo "skip=0" >> "$GITHUB_OUTPUT"; fi
+      - name: Upload release APKs
+        if: steps.check.outputs.skip == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/apks
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/apks/payam-v1.0.0-arm64-v8a.apk "https://tmpfiles.org/dl/1797995113.577e3a27f88526bb/wpAG4coYEgSj/payam-v1.0.0-arm64-v8a.apk"
+          echo "f9cc396dda1a2797afc65601604d21e1beb4c778746ce546f57928e834b57315  /tmp/apks/payam-v1.0.0-arm64-v8a.apk" | sha256sum -c -
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/apks/payam-v1.0.0-armeabi-v7a.apk "https://tmpfiles.org/dl/1797995120.32c37ab24cd10c28/wNA24ko4E0Ni/payam-v1.0.0-armeabi-v7a.apk"
+          echo "201f410c3bb49c423b8cf3c599c86a445c43947ab63e81e2652d501e448fa350  /tmp/apks/payam-v1.0.0-armeabi-v7a.apk" | sha256sum -c -
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/apks/payam-v1.0.0-x86.apk "https://tmpfiles.org/dl/1797995127.f3928f7dfb3500c9/wpAK4Dopp3aq/payam-v1.0.0-x86.apk"
+          echo "529670bb267139f7e78fbd8eaeab0344cb016380f28f04f783af802a9310f897  /tmp/apks/payam-v1.0.0-x86.apk" | sha256sum -c -
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/apks/payam-v1.0.0-x86_64.apk "https://tmpfiles.org/dl/1797995135.2df573dea261a326/wqAX4OoZpsPW/payam-v1.0.0-x86_64.apk"
+          echo "5584f8a80ad3193a5bab3984fc0f396dfbb56c186cdb8e5dfe04b91957712eb8  /tmp/apks/payam-v1.0.0-x86_64.apk" | sha256sum -c -
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/apks/part00.part "https://tmpfiles.org/dl/1797995221.8a31cb5cea262c9c/wSAA4HJ5lwM8/payam-universal-part1.apk"
+          echo "c2f98c1302a13d6094c02ba776092664268afaa9d29f5dd45a62df161fd1d312  /tmp/apks/part00.part" | sha256sum -c -
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/apks/part01.part "https://tmpfiles.org/dl/1797995228.9c2b920ad54fb65f/wYAO49JIlUbo/payam-universal-part2.apk"
+          echo "6071b207ba21409c8168e22a53d33a0cf5ed06f543c347b03a5a415c21fe9ac9  /tmp/apks/part01.part" | sha256sum -c -
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/apks/part02.part "https://tmpfiles.org/dl/1797995238.06ebdaaaa9382ff8/woAZ43JnlGFd/payam-universal-part3.apk"
+          echo "52718753a0c240e6da5085233dd1cc6d003f34cbfec88d60c55932fa5e23af10  /tmp/apks/part02.part" | sha256sum -c -
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/apks/part03.part "https://tmpfiles.org/dl/1797995246.56d9f0c3c07d7da5/wPAE4aJRlVxl/payam-universal-part4.apk"
+          echo "f1ad405183299c460b16c9075458f90c6dcfa50bbb9343f3a713d94adab668f9  /tmp/apks/part03.part" | sha256sum -c -
+          cat /tmp/apks/part00.part /tmp/apks/part01.part /tmp/apks/part02.part /tmp/apks/part03.part > /tmp/apks/payam-v1.0.0-universal.apk
+          echo "2f76fdc001bf17762699e1166b0314b84354ef846ea1e768da76aaa0130a7f60  /tmp/apks/payam-v1.0.0-universal.apk" | sha256sum -c -
+          for f in /tmp/apks/payam-v1.0.0-*.apk; do
+            name="$(basename "$f")"
+            code=$(curl -sS -o /tmp/upload-response.json -w "%{http_code}" -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Content-Type: application/vnd.android.package-archive" \
+              -H "Accept: application/vnd.github+json" \
+              --data-binary @"$f" \
+              "https://uploads.github.com/repos/amirrmz20204-cell/payam/releases/493925250/assets?name=$name")
+            echo "$name -> HTTP $code"
+            head -c 400 /tmp/upload-response.json; echo
+            [ "$code" = "201" ] || exit 1
+          done
+      - name: Import source
+        if: steps.check.outputs.skip == '0'
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 4 --retry-delay 3 -o /tmp/payam-src.tar.gz "https://tmpfiles.org/dl/1797994945.c239d8f40bc87640/w0Ar4Coqhf17/payam-src.tar.gz"
+          echo "30bdb083552814c5152209ee74f64f494c4f3a5c07c41cfa1829e973a2d92ae1  /tmp/payam-src.tar.gz" | sha256sum -c -
+          tar -xzf /tmp/payam-src.tar.gz -C .
+          git config user.name "amirrmz20204-cell"
+          git config user.email "amirrmz20204-cell@users.noreply.github.com"
+          git add -A
+          git rm -q .github/workflows/release.yml || true
+          git commit -m "Import Payam 1.0.0 source"
+          git push origin HEAD:main
